@@ -22,12 +22,13 @@ import { adminBar } from './utils/admin.js';
 const app = express();
 const server = http.createServer(app);
 
-const PORT = process.env.PORT || 3000;
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 dotenv.config({ path: path.resolve(__dirname, "config/.env") });
+
+// Read after the .env file is loaded, so PORT can be set there (the live server uses 3030).
+const PORT = process.env.PORT || 3000;
 
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
