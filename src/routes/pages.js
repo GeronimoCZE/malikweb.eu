@@ -38,8 +38,6 @@ router.get('/projects/:project', (req, res) => {
 
         res.render('project.ejs', {
             project: localizedProject,
-            index,
-            total: list.length,
             next: next && { name: next.name, thumb_image: next.thumb_image },
             lang,
             jsonLd: projectSchema(lang, res.__, localizedProject)

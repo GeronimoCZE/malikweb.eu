@@ -24,11 +24,10 @@
     <% if (!locals.adminPage) { %>
       <nav class="site-nav" id="site-nav" aria-label="<%= __('nav.menu') %>">
         <ol class="site-nav__list">
-          <% sections.forEach((section, i) => { %>
+          <% sections.forEach(section => { %>
             <li>
               <a href="<%= sectionHref(section.id) %>" data-section="<%= section.id %>">
-                <span class="site-nav__index" aria-hidden="true"><%= String(i + 1).padStart(2, '0') %></span>
-                <span class="site-nav__label"><%= section.label %></span>
+                <%= section.label %>
               </a>
             </li>
           <% }) %>

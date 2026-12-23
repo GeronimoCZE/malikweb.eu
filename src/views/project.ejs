@@ -12,7 +12,6 @@
   <%
   // Lets long names like my_computer_build wrap at _ . / - instead of mid-word.
   const breakable = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])).replace(/([_./-])/g, '$1<wbr>');
-    const pad = n => String(n).padStart(2, '0');
     // The download (when switched on) comes first and is the main button, then the website,
     // the GitHub repository and any extra links.
     const actions = [
@@ -32,7 +31,6 @@
           <%- include('partials/icon', { name: 'arrowLeft' }) %>
           <span><%= __('projects.all') %></span>
         </a>
-        <% if (index >= 0) { %><span class="project-page__count"><%= pad(index + 1) %> / <%= pad(total) %></span><% } %>
       </nav>
 
       <header class="project-page__header">
@@ -96,9 +94,8 @@
       <% if (project.images?.length) { %>
         <section class="project-page__gallery" aria-labelledby="gallery-title">
           <header class="section-head" data-animate>
-            <span class="section-head__index"><%= pad(Math.max(index, 0) + 1) %></span>
+            <span class="section-head__index" aria-hidden="true"></span>
             <h2 class="section-head__title" id="gallery-title"><%= __('projects.gallery') %></h2>
-            <span class="section-head__meta"><%= pad(project.images.length) %></span>
           </header>
           <div class="gallery">
             <% project.images.forEach((img, i) => { %>

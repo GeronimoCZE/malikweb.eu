@@ -73,13 +73,13 @@
     <%# ---------- Work ---------- %>
     <section class="section section--work" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <%- include('partials/section-head', { index: '01', id: 'projects', title: __('main.projects.title'), meta: projects.length ? `${pad(1)}–${pad(projects.length)}` : '' }) %>
+        <%- include('partials/section-head', { index: '01', id: 'projects', title: __('main.projects.title'), meta: __('main.projects.meta') }) %>
         <p class="section-intro" data-animate><%= __('main.projects.intro') %></p>
 
         <% if (projects.length) { %>
           <ol class="cases">
             <% projects.forEach((project, i) => { %>
-              <%- include('partials/case', { project, i, total: projects.length }) %>
+              <%- include('partials/case', { project, i }) %>
             <% }) %>
           </ol>
         <% } else { %>
@@ -123,10 +123,7 @@
         <dl class="skills">
           <% __('main.skills.skills', { returnObjects: true }).forEach((skill, i) => { %>
             <div class="skills__row" data-animate style="--delay: <%= Math.min(i, 4) * 40 %>ms">
-              <dt class="skills__name">
-                <span class="skills__index"><%= pad(i + 1) %></span>
-                <%= skill.name %>
-              </dt>
+              <dt class="skills__name"><%= skill.name %></dt>
               <dd class="skills__tools">
                 <ul><% skill.tools.forEach(tool => { %><li><%= tool %></li><% }) %></ul>
               </dd>
@@ -148,7 +145,6 @@
         <ol class="offers">
           <% __('main.services.items', { returnObjects: true }).forEach((service, i) => { %>
             <li class="offer" data-animate style="--delay: <%= i * 80 %>ms">
-              <span class="offer__index"><%= pad(i + 1) %></span>
               <h3 class="offer__title"><%= service.name %></h3>
               <p class="offer__text"><%= service.description %></p>
               <dl class="offer__details">

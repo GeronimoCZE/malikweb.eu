@@ -1,13 +1,12 @@
 <%#
   One project on the home page. The first project gets the large "feature" layout,
   the others alternate the side their screenshot sits on.
-  Expects: project (localized), i (position), total.
+  Expects: project (localized) and i (its position).
 %>
 <%
   // Lets long names like my_computer_build wrap at _ . / - instead of mid-word.
   const breakable = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])).replace(/([_./-])/g, '$1<wbr>');
   const url = `/${language}/projects/${encodeURIComponent(project.name)}`;
-  const number = String(i + 1).padStart(2, '0');
   const layout = i === 0 ? 'feature' : (i % 2 ? 'right' : 'left');
   let host = '';
   try { host = project.website ? new URL(project.website).host.replace(/^www\./, '') : ''; } catch (e) {}
@@ -32,10 +31,9 @@
     </a>
 
     <div class="case__body" data-animate>
-      <p class="case__index">
-        <span><%= number %></span><span class="case__total">/ <%= String(total).padStart(2, '0') %></span>
-        <% if (i === 0 && project.featured) { %><span class="case__flag"><%= __('main.projects.featured') %></span><% } %>
-      </p>
+      <% if (i === 0 && project.featured) { %>
+        <p class="case__index"><span class="case__flag"><%= __('main.projects.featured') %></span></p>
+      <% } %>
       <h3 class="case__title" id="case-<%= i %>-title"><a href="<%= url %>"><%- breakable(project.name) %></a></h3>
       <% if (project.summary) { %><p class="case__summary"><%= project.summary %></p><% } %>
 

@@ -116,22 +116,11 @@
     &.is-active {
       color: var(--text);
 
-      .site-nav__index {
-        color: var(--accent-text);
-      }
-
       &::after {
         transform: scaleX(1);
         background: var(--accent);
       }
     }
-  }
-
-  &__index {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--text-subtle);
-    transition: color var(--duration) ease;
   }
 
   &__extra {
@@ -185,11 +174,6 @@
       &::after {
         display: none;
       }
-    }
-
-    &__index {
-      font-size: var(--text-xs);
-      min-width: 2ch;
     }
 
     &__extra {
