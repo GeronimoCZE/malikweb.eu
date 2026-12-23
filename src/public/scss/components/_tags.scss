@@ -1,3 +1,4 @@
+// Small mono tags (admin page technology list).
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -5,11 +6,41 @@
 }
 
 .tag {
-  padding: 4px 10px;
-  border-radius: 4px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
+}
+
+// Technologies written as a plain list separated by slashes, like a spec sheet.
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--text);
+
+  li:not(:last-child)::after {
+    content: '/';
+    margin: 0 0.55em;
+    color: var(--text-subtle);
+  }
+
+  // One per line, for narrow side columns.
+  &--stacked {
+    display: grid;
+
+    li {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+
+      &::after {
+        display: none;
+      }
+    }
+  }
 }

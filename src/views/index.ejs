@@ -4,204 +4,273 @@
 <body>
   <%- include('partials/header', { links: true }) %>
 
+  <%
+    // Local time in Czechia, rendered on the server and kept ticking by script.js.
+    const now = new Date();
+    const clock = new Intl.DateTimeFormat('en-GB', { timeZone: site.timeZone, hour: '2-digit', minute: '2-digit' }).format(now);
+    const zone = new Intl.DateTimeFormat('en-GB', { timeZone: site.timeZone, timeZoneName: 'short' })
+      .formatToParts(now).find(part => part.type === 'timeZoneName')?.value || '';
+    const pad = n => String(n).padStart(2, '0');
+  %>
+
   <main>
-    <section class="hero">
-      <div class="container hero__inner">
-        <p class="hero__eyebrow" data-animate>
-          <%- include('partials/icon', { name: 'pin' }) %>
-          <%= __('personal.location') %>
-        </p>
-        <h1 class="hero__title" data-animate><%= site.name %></h1>
-        <p class="hero__subtitle" data-animate><%= __('title') %></p>
-        <div class="hero__actions" data-animate>
-          <a href="#contact" class="btn btn--primary">
-            <%= __('main.contact.title') %>
-            <%- include('partials/icon', { name: 'arrowRight' }) %>
-          </a>
-          <a href="<%= site.resume %>" target="_blank" class="btn btn--ghost">
-            <%- include('partials/icon', { name: 'file' }) %>
-            <%= __('main.about.resume') %>
-          </a>
-        </div>
-        <div class="hero__social" data-animate>
-          <% site.social.forEach(link => { %>
-            <a href="<%= link.url %>" target="_blank" rel="noopener noreferrer" class="icon-button" aria-label="<%= link.label %>">
-              <%- include('partials/icon', { name: link.icon }) %>
-            </a>
-          <% }) %>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="container">
-        <header class="section__header" data-animate>
-          <span class="section__index">01</span>
-          <h2 class="section__title"><%= __('main.about.title') %></h2>
-        </header>
-        <div class="about" data-animate>
-          <p class="about__lead"><%= __('main.about.text') %></p>
-          <p><%= __('main.about.text2') %></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="skills">
-      <div class="container">
-        <header class="section__header" data-animate>
-          <span class="section__index">02</span>
-          <h2 class="section__title"><%= __('main.skills.title') %></h2>
-        </header>
-        <div class="grid grid--3 grid--open">
-          <% __('main.skills.skills', { returnObjects: true }).forEach((skill, i) => { %>
-            <article class="skill" data-animate style="--delay: <%= i * 60 %>ms">
-              <span class="skill__number"><%= String(i + 1).padStart(2, '0') %></span>
-              <h3 class="card__title"><%= skill.name %></h3>
-              <p class="card__text"><%= skill.description %></p>
-            </article>
-          <% }) %>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="container">
-        <header class="section__header" data-animate>
-          <span class="section__index">03</span>
-          <h2 class="section__title"><%= __('main.projects.title') %></h2>
-        </header>
-        <% if (projects.length) { %>
-          <div class="grid grid--3">
-            <% projects.forEach((project, i) => { %>
-              <% if (locals.admin) { %>
-                <%# Admin only: the card gets an Edit link on top of it. %>
-                <div class="admin-editable">
-                  <a href="/<%= language %>/admin#edit=<%= project._id %>" class="admin-editable__link">
-                    <%- include('partials/icon', { name: 'edit' }) %> Edit
-                  </a>
-              <% } %>
-              <a href="/<%= language %>/projects/<%= encodeURIComponent(project.name) %>" class="card project-card" data-animate style="--delay: <%= i * 60 %>ms">
-                <div class="project-card__media">
-                  <img src="<%= project.thumb_image %>" alt="" loading="lazy">
-                </div>
-                <div class="project-card__body">
-                  <h3 class="card__title">
-                    <%= project.name %>
-                    <%- include('partials/icon', { name: 'arrowRight', className: 'project-card__arrow' }) %>
-                  </h3>
-                  <p class="card__text"><%= project.thumb_description %></p>
-                  <% if (project.technologies?.length) { %>
-                    <ul class="tags">
-                      <% project.technologies.forEach(tech => { %>
-                        <li class="tag"><%= tech %></li>
-                      <% }) %>
-                    </ul>
-                  <% } %>
-                </div>
-              </a>
-              <% if (locals.admin) { %></div><% } %>
-            <% }) %>
+    <%# ---------- Hero ---------- %>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <dl class="hero__meta">
+          <div class="hero__fact" data-animate style="--delay: 0ms">
+            <dt class="label"><%= __('hero.roleLabel') %></dt>
+            <dd><%= __('hero.role') %></dd>
           </div>
+          <div class="hero__fact" data-animate style="--delay: 60ms">
+            <dt class="label"><%= __('hero.basedLabel') %></dt>
+            <dd><%= __('personal.location') %></dd>
+          </div>
+          <div class="hero__fact" data-animate style="--delay: 120ms">
+            <dt class="label"><%= __('hero.timeLabel') %></dt>
+            <dd><time class="mono" data-clock="<%= site.timeZone %>"><%= clock %></time> <span class="mono hero__zone"><%= zone %></span></dd>
+          </div>
+          <div class="hero__fact" data-animate style="--delay: 180ms">
+            <dt class="label"><%= __('hero.statusLabel') %></dt>
+            <dd><span class="status-dot" aria-hidden="true"></span><%= __('hero.status') %></dd>
+          </div>
+        </dl>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line"><span><%= site.name.split(' ')[0] %></span></span>
+          <span class="hero__line"><span><%= site.name.split(' ').slice(1).join(' ') %></span></span>
+          <span class="visually-hidden">, <%= __('hero.role') %></span>
+        </h1>
+
+        <div class="hero__aside">
+          <p class="hero__intro" data-animate style="--delay: 380ms"><%= __('hero.intro') %></p>
+          <div class="hero__actions" data-animate style="--delay: 460ms">
+            <a href="#projects" class="btn btn--primary">
+              <%= __('hero.ctaWork') %>
+              <%- include('partials/icon', { name: 'arrowDown' }) %>
+            </a>
+            <a href="#contact" class="btn btn--ghost">
+              <%= __('hero.ctaContact') %>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__foot" data-animate style="--delay: 540ms">
+          <p class="hero__stack">
+            <span class="label"><%= __('hero.stackLabel') %></span>
+            <span class="mono"><%= __('hero.stack', { returnObjects: true }).join(' / ') %></span>
+          </p>
+          <p class="hero__links">
+            <% site.social.forEach(link => { %>
+              <a href="<%= link.url %>" target="_blank" rel="noopener noreferrer" class="link-out"><%= link.label %> <%- include('partials/icon', { name: 'external' }) %></a>
+            <% }) %>
+            <a href="<%= site.resume %>" target="_blank" class="link-out"><%= __('main.about.resume') %> <%- include('partials/icon', { name: 'external' }) %></a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <%# ---------- Work ---------- %>
+    <section class="section section--work" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <%- include('partials/section-head', { index: '01', id: 'projects', title: __('main.projects.title'), meta: projects.length ? `${pad(1)}–${pad(projects.length)}` : '' }) %>
+        <p class="section-intro" data-animate><%= __('main.projects.intro') %></p>
+
+        <% if (projects.length) { %>
+          <ol class="cases">
+            <% projects.forEach((project, i) => { %>
+              <%- include('partials/case', { project, i, total: projects.length }) %>
+            <% }) %>
+          </ol>
         <% } else { %>
-          <p class="muted" data-animate><%= __('main.projects.empty') %></p>
+          <p class="empty-note" data-animate><%= __('main.projects.empty') %></p>
         <% } %>
       </div>
     </section>
 
-    <section class="section" id="services">
+    <%# ---------- About ---------- %>
+    <section class="section" id="about" aria-labelledby="about-title">
       <div class="container">
-        <header class="section__header" data-animate>
-          <span class="section__index">04</span>
-          <h2 class="section__title"><%= __('main.services.title') %></h2>
-        </header>
-        <p class="section__lead" data-animate><%= __('main.services.text') %></p>
-        <div class="grid grid--3 grid--open">
-          <% __('main.services.items', { returnObjects: true }).forEach((service, i) => { %>
-            <article class="service" data-animate style="--delay: <%= i * 80 %>ms">
-              <span class="service__icon"><%- include('partials/icon', { name: service.icon }) %></span>
-              <h3 class="card__title"><%= service.name %></h3>
-              <p class="card__text"><%= service.description %></p>
-              <ul class="service__points">
-                <% service.points.forEach(point => { %>
-                  <li><%- include('partials/icon', { name: 'check' }) %><%= point %></li>
-                <% }) %>
-              </ul>
-              <a href="#contact" class="service__cta" data-subject="<%= service.name %>">
-                <%= __('main.services.cta') %>
-                <%- include('partials/icon', { name: 'arrowRight' }) %>
-              </a>
-            </article>
-          <% }) %>
+        <%- include('partials/section-head', { index: '02', id: 'about', title: __('main.about.title'), meta: __('main.about.meta') }) %>
+        <div class="about">
+          <p class="about__lead" data-animate><%= __('main.about.lead') %></p>
+          <div class="about__body" data-animate>
+            <p><%= __('main.about.text') %></p>
+            <p><%= __('main.about.text2') %></p>
+            <p><%= __('main.about.text3') %></p>
+          </div>
+          <dl class="about__facts" data-animate style="--delay: 80ms">
+            <% __('main.about.facts', { returnObjects: true }).forEach(fact => { %>
+              <div>
+                <dt class="label"><%= fact.label %></dt>
+                <dd><%= fact.value %></dd>
+              </div>
+            <% }) %>
+            <div>
+              <dt class="label"><%= __('main.about.resumeLabel') %></dt>
+              <dd><a href="<%= site.resume %>" target="_blank" class="link-out"><%= __('main.about.resume') %> <%- include('partials/icon', { name: 'external' }) %></a></dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section class="section" id="contact">
+    <%# ---------- Skills ---------- %>
+    <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <header class="section__header" data-animate>
-          <span class="section__index">05</span>
-          <h2 class="section__title"><%= __('main.contact.title') %></h2>
-        </header>
-        <div class="contact">
-          <div class="contact__info" data-animate>
-            <p class="contact__text"><%= __('main.contact.text') %></p>
-            <h3 class="contact__subtitle"><%= __('main.contact.form.direct') %></h3>
-            <ul class="contact__list" data-copy-messages="<%= JSON.stringify({ copied: __('helpers.copied'), manual: __('helpers.copyManual'), title: __('helpers.copyTitle') }) %>">
-              <li>
-                <span class="contact__label"><%- include('partials/icon', { name: 'mail' }) %><%= __('main.contact.email') %></span>
-                <span class="contact__value">
-                  <span class="copy-note" role="status" aria-live="polite"></span>
-                  <button type="button" class="reveal" data-reveal="email" data-value="<%= Buffer.from(site.contact.email).toString('base64') %>"><%= __('helpers.reveal') %></button>
-                </span>
-              </li>
-              <li>
-                <span class="contact__label"><%- include('partials/icon', { name: 'phone' }) %><%= __('main.contact.phone') %></span>
-                <span class="contact__value">
-                  <span class="copy-note" role="status" aria-live="polite"></span>
-                  <button type="button" class="reveal" data-reveal="phone" data-value="<%= Buffer.from(site.contact.phone).toString('base64') %>"><%= __('helpers.reveal') %></button>
-                </span>
-              </li>
-            </ul>
-            <div class="contact__links">
-              <% site.social.forEach(link => { %>
-                <a href="<%= link.url %>" target="_blank" rel="noopener noreferrer">
-                  <%- include('partials/icon', { name: link.icon }) %> <%= link.label %>
-                </a>
-              <% }) %>
+        <%- include('partials/section-head', { index: '03', id: 'skills', title: __('main.skills.title'), meta: __('main.skills.meta') }) %>
+        <p class="section-intro" data-animate><%= __('main.skills.intro') %></p>
+        <dl class="skills">
+          <% __('main.skills.skills', { returnObjects: true }).forEach((skill, i) => { %>
+            <div class="skills__row" data-animate style="--delay: <%= Math.min(i, 4) * 40 %>ms">
+              <dt class="skills__name">
+                <span class="skills__index"><%= pad(i + 1) %></span>
+                <%= skill.name %>
+              </dt>
+              <dd class="skills__tools">
+                <ul><% skill.tools.forEach(tool => { %><li><%= tool %></li><% }) %></ul>
+              </dd>
+              <dd class="skills__note"><%= skill.note %></dd>
             </div>
+          <% }) %>
+        </dl>
+      </div>
+    </section>
+
+    <%# ---------- Services ---------- %>
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <%- include('partials/section-head', { index: '04', id: 'services', title: __('main.services.title'), meta: __('main.services.meta') }) %>
+        <div class="services__intro" data-animate>
+          <p class="services__lead"><%= __('main.services.lead') %></p>
+          <p class="services__text"><%= __('main.services.text') %></p>
+        </div>
+        <ol class="offers">
+          <% __('main.services.items', { returnObjects: true }).forEach((service, i) => { %>
+            <li class="offer" data-animate style="--delay: <%= i * 80 %>ms">
+              <span class="offer__index"><%= pad(i + 1) %></span>
+              <h3 class="offer__title"><%= service.name %></h3>
+              <p class="offer__text"><%= service.description %></p>
+              <dl class="offer__details">
+                <div>
+                  <dt class="label"><%= __('main.services.forLabel') %></dt>
+                  <dd><%= service.for %></dd>
+                </div>
+                <div>
+                  <dt class="label"><%= __('main.services.includesLabel') %></dt>
+                  <dd>
+                    <ul class="offer__points">
+                      <% service.points.forEach(point => { %><li><%= point %></li><% }) %>
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+              <a href="#contact" class="arrow-link offer__cta" data-subject="<%= service.name %>">
+                <span><%= __('main.services.cta') %></span>
+                <span class="visually-hidden">: <%= service.name %></span>
+                <%- include('partials/icon', { name: 'arrowRight' }) %>
+              </a>
+            </li>
+          <% }) %>
+        </ol>
+      </div>
+    </section>
+
+    <%# ---------- Contact ---------- %>
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <%- include('partials/section-head', { index: '05', id: 'contact', title: __('main.contact.title'), meta: __('main.contact.meta') }) %>
+        <div class="contact">
+          <div class="contact__info">
+            <p class="contact__headline" data-animate><%= __('main.contact.headline') %></p>
+            <p class="contact__text" data-animate><%= __('main.contact.text') %></p>
+
+            <p class="label contact__direct-title" data-animate><%= __('main.contact.form.direct') %></p>
+            <ul class="contact__list" data-animate data-copy-messages="<%= JSON.stringify({ copied: __('helpers.copied'), manual: __('helpers.copyManual'), title: __('helpers.copyTitle') }) %>">
+              <li>
+                <span class="contact__label"><%= __('main.contact.email') %></span>
+                <span class="contact__value">
+                  <button type="button" class="reveal" data-reveal="email" data-value="<%= Buffer.from(site.contact.email).toString('base64') %>"><%= __('main.contact.revealEmail') %></button>
+                  <span class="copy-note" role="status" aria-live="polite"></span>
+                </span>
+              </li>
+              <li>
+                <span class="contact__label"><%= __('main.contact.phone') %></span>
+                <span class="contact__value">
+                  <button type="button" class="reveal" data-reveal="phone" data-value="<%= Buffer.from(site.contact.phone).toString('base64') %>"><%= __('main.contact.revealPhone') %></button>
+                  <span class="copy-note" role="status" aria-live="polite"></span>
+                </span>
+              </li>
+              <% site.social.forEach(link => { %>
+                <li>
+                  <span class="contact__label"><%= link.label %></span>
+                  <span class="contact__value">
+                    <a href="<%= link.url %>" target="_blank" rel="noopener noreferrer" class="link-out"><%= decodeURIComponent(link.url).replace(/^https?:\/\/(www\.|cz\.)?/, '').replace(/\/$/, '') %> <%- include('partials/icon', { name: 'external' }) %></a>
+                  </span>
+                </li>
+              <% }) %>
+            </ul>
           </div>
 
           <%# Saved to MongoDB and listed under Messages in the admin page. Works without JavaScript too. %>
-          <form class="contact__form card" id="contact-form" action="/api/messages" method="post" data-animate style="--delay: 80ms"
-                data-messages="<%= JSON.stringify({ sending: __('main.contact.form.sending'), sent: __('main.contact.form.sent'), invalid: __('main.contact.form.invalid'), limit: __('main.contact.form.limit'), error: __('main.contact.form.error') }) %>">
-            <h3 class="contact__subtitle"><%= __('main.contact.form.title') %></h3>
-            <input type="hidden" name="language" value="<%= language %>">
-            <%# Hidden from people; bots that fill it in are ignored. %>
-            <label class="contact__trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
-            <label class="field">
-              <span class="field__label"><%= __('main.contact.form.email') %></span>
-              <input class="field__input" type="email" name="email" maxlength="200" placeholder="<%= __('main.contact.form.emailPlaceholder') %>" autocomplete="email" required>
-            </label>
-            <label class="field">
-              <span class="field__label"><%= __('main.contact.form.subject') %></span>
-              <input class="field__input" name="subject" id="contact-subject" maxlength="150" placeholder="<%= __('main.contact.form.subjectPlaceholder') %>" required>
-            </label>
-            <label class="field">
-              <span class="field__label"><%= __('main.contact.form.message') %></span>
-              <textarea class="field__input" name="message" rows="6" maxlength="5000" placeholder="<%= __('main.contact.form.messagePlaceholder') %>" required></textarea>
-            </label>
-            <% const status = ['sent', 'invalid', 'limit', 'error'].includes(locals.contactStatus) ? contactStatus : null; %>
-            <p class="form-status<%= status ? (status === 'sent' ? ' is-success' : ' is-error') : '' %>" id="contact-status" role="status" aria-live="polite"><%= status ? __(`main.contact.form.${status}`) : '' %></p>
-            <button type="submit" class="btn btn--primary contact__submit">
-              <%= __('main.contact.form.send') %>
-              <%- include('partials/icon', { name: 'send' }) %>
-            </button>
-          </form>
+          <% const status = ['sent', 'invalid', 'limit', 'error'].includes(locals.contactStatus) ? contactStatus : null; %>
+          <div class="contact__panel" data-animate style="--delay: 80ms">
+            <form class="contact-form<%= status === 'sent' ? ' is-sent' : '' %>" id="contact-form" action="/api/messages" method="post" novalidate
+                  data-messages="<%= JSON.stringify({
+                    sending: __('main.contact.form.sending'), sent: __('main.contact.form.sent'), invalid: __('main.contact.form.invalid'),
+                    limit: __('main.contact.form.limit'), error: __('main.contact.form.error'),
+                    emailMissing: __('main.contact.form.errors.emailMissing'), emailInvalid: __('main.contact.form.errors.emailInvalid'),
+                    subjectMissing: __('main.contact.form.errors.subjectMissing'), messageMissing: __('main.contact.form.errors.messageMissing'),
+                    tooLong: __('main.contact.form.errors.tooLong')
+                  }) %>">
+              <div class="contact-form__fields">
+                <h3 class="contact-form__title"><%= __('main.contact.form.title') %></h3>
+                <input type="hidden" name="language" value="<%= language %>">
+                <%# Hidden from people; bots that fill it in are ignored. %>
+                <label class="contact-form__trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+
+                <div class="field">
+                  <label class="field__label" for="contact-email"><%= __('main.contact.form.email') %></label>
+                  <input class="field__input" type="email" id="contact-email" name="email" maxlength="200" placeholder="<%= __('main.contact.form.emailPlaceholder') %>" autocomplete="email" inputmode="email" required aria-describedby="contact-email-error">
+                  <p class="field__error" id="contact-email-error"></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="contact-subject"><%= __('main.contact.form.subject') %></label>
+                  <input class="field__input" id="contact-subject" name="subject" maxlength="150" placeholder="<%= __('main.contact.form.subjectPlaceholder') %>" required aria-describedby="contact-subject-error">
+                  <p class="field__error" id="contact-subject-error"></p>
+                </div>
+                <div class="field">
+                  <div class="field__top">
+                    <label class="field__label" for="contact-message"><%= __('main.contact.form.message') %></label>
+                    <span class="field__count mono" id="contact-count" aria-hidden="true">0 / 5000</span>
+                  </div>
+                  <textarea class="field__input" id="contact-message" name="message" rows="6" maxlength="5000" placeholder="<%= __('main.contact.form.messagePlaceholder') %>" required aria-describedby="contact-message-error"></textarea>
+                  <p class="field__error" id="contact-message-error"></p>
+                </div>
+
+                <div class="contact-form__footer">
+                  <button type="submit" class="btn btn--primary contact-form__submit">
+                    <span class="contact-form__spinner" aria-hidden="true"></span>
+                    <span class="contact-form__label" data-idle="<%= __('main.contact.form.send') %>"><%= __('main.contact.form.send') %></span>
+                    <%- include('partials/icon', { name: 'send' }) %>
+                  </button>
+                  <p class="form-status<%= status && status !== 'sent' ? ' is-error' : '' %>" id="contact-status" role="status" aria-live="polite"><%= status && status !== 'sent' ? __(`main.contact.form.${status}`) : '' %></p>
+                </div>
+              </div>
+
+              <div class="contact-form__done" id="contact-done" tabindex="-1">
+                <span class="contact-form__check"><%- include('partials/icon', { name: 'check' }) %></span>
+                <h3 class="contact-form__title"><%= __('main.contact.form.sentTitle') %></h3>
+                <p><%= __('main.contact.form.sent') %></p>
+                <a href="/<%= language %>#contact" class="arrow-link" id="contact-again"><span><%= __('main.contact.form.another') %></span> <%- include('partials/icon', { name: 'arrowRight' }) %></a>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <%- include('partials/footer') %>
+  <%- include('partials/footer', { links: true }) %>
 </body>
 </html>

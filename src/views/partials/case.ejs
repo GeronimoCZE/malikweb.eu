@@ -1,0 +1,97 @@
+<%#
+  One project on the home page. The first project gets the large "feature" layout,
+  the others alternate the side their screenshot sits on.
+  Expects: project (localized), i (position), total.
+%>
+<%
+  // Lets long names like my_computer_build wrap at _ . / - instead of mid-word.
+  const breakable = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])).replace(/([_./-])/g, '$1<wbr>');
+  const url = `/${language}/projects/${encodeURIComponent(project.name)}`;
+  const number = String(i + 1).padStart(2, '0');
+  const layout = i === 0 ? 'feature' : (i % 2 ? 'right' : 'left');
+  let host = '';
+  try { host = project.website ? new URL(project.website).host.replace(/^www\./, '') : ''; } catch (e) {}
+  const repo = project.github?.repo;
+  const extraImages = (project.images || []).filter(img => img.url !== project.thumb_image).slice(0, 3);
+%>
+<li class="case case--<%= layout %>">
+  <article aria-labelledby="case-<%= i %>-title">
+    <% if (locals.admin) { %>
+      <a href="/<%= language %>/admin#edit=<%= project._id %>" class="admin-editable__link case__edit">
+        <%- include('icon', { name: 'edit' }) %> Edit
+      </a>
+    <% } %>
+
+    <a href="<%= url %>" class="case__media" tabindex="-1" aria-hidden="true" data-animate="media">
+      <span class="case__bar">
+        <span class="case__host"><%= host || project.name %></span>
+      </span>
+      <span class="case__frame">
+        <img src="<%= project.thumb_image %>" alt="" loading="<%= i === 0 ? 'eager' : 'lazy' %>" decoding="async">
+      </span>
+    </a>
+
+    <div class="case__body" data-animate>
+      <p class="case__index">
+        <span><%= number %></span><span class="case__total">/ <%= String(total).padStart(2, '0') %></span>
+        <% if (i === 0 && project.featured) { %><span class="case__flag"><%= __('main.projects.featured') %></span><% } %>
+      </p>
+      <h3 class="case__title" id="case-<%= i %>-title"><a href="<%= url %>"><%- breakable(project.name) %></a></h3>
+      <% if (project.summary) { %><p class="case__summary"><%= project.summary %></p><% } %>
+
+      <dl class="case__specs">
+        <% if (layout === 'feature' && project.highlights.length) { %>
+          <div class="case__spec case__spec--wide">
+            <dt class="label"><%= __('main.projects.features') %></dt>
+            <dd>
+              <ul class="case__highlights">
+                <% project.highlights.forEach(item => { %><li><%= item %></li><% }) %>
+              </ul>
+            </dd>
+          </div>
+        <% } %>
+        <% if (project.technologies?.length) { %>
+          <div class="case__spec">
+            <dt class="label"><%= __('main.projects.stack') %></dt>
+            <dd><ul class="stack-list">
+              <% project.technologies.forEach(tech => { %><li><%= tech %></li><% }) %>
+            </ul></dd>
+          </div>
+        <% } %>
+        <% if (project.website || repo) { %>
+          <div class="case__spec">
+            <dt class="label"><%= __('main.projects.links') %></dt>
+            <dd class="case__links">
+              <% if (project.website) { %>
+                <a href="<%= project.website %>" target="_blank" rel="noopener noreferrer" class="link-out">
+                  <%= __('main.projects.live') %><span class="visually-hidden"> (<%= __('helpers.opensNewTab') %>)</span>
+                  <%- include('icon', { name: 'external' }) %>
+                </a>
+              <% } %>
+              <% if (repo) { %>
+                <a href="https://github.com/<%= repo %>" target="_blank" rel="noopener noreferrer" class="link-out">
+                  <%= __('main.projects.source') %><span class="visually-hidden"> (<%= __('helpers.opensNewTab') %>)</span>
+                  <%- include('icon', { name: 'external' }) %>
+                </a>
+              <% } %>
+            </dd>
+          </div>
+        <% } %>
+      </dl>
+
+      <a href="<%= url %>" class="arrow-link case__more">
+        <span><%= __('main.projects.open') %></span>
+        <span class="visually-hidden"><%= project.name %></span>
+        <%- include('icon', { name: 'arrowRight' }) %>
+      </a>
+    </div>
+
+    <% if (layout === 'feature' && extraImages.length >= 2) { %>
+      <ul class="case__strip" aria-label="<%= __('main.projects.more') %>">
+        <% extraImages.forEach(img => { %>
+          <li data-animate="media"><a href="<%= url %>"><img src="<%= img.url %>" alt="<%= img.alt || project.name %>" loading="lazy" decoding="async"></a></li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </article>
+</li>

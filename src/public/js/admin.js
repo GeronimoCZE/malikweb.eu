@@ -309,6 +309,7 @@ function openEditor(project) {
     form.elements.name.value = project?.name || '';
     form.elements.github_repo.value = project?.github?.repo || '';
     form.elements.website.value = project?.website || '';
+    form.elements.featured.checked = Boolean(project?.featured);
     form.elements.download_enabled.checked = Boolean(project?.download?.enabled);
     form.elements.download_url.value = project?.download?.url || '';
     setSyncInfo(project);
@@ -470,6 +471,7 @@ form.addEventListener('submit', async event => {
     data.append('links', JSON.stringify(readLinks()));
     data.append('github_repo', repo);
     data.append('website', form.elements.website.value.trim());
+    data.append('featured', String(form.elements.featured.checked));
     data.append('download_enabled', String(form.elements.download_enabled.checked));
     data.append('download_url', form.elements.download_url.value.trim());
     if (thumbFile) data.append('thumb_image', thumbFile);

@@ -36,6 +36,12 @@ const projectSchema = new mongoose.Schema({
         source: String
     }],
 
+    // Shown first and larger on the home page.
+    featured: {
+        type: Boolean,
+        default: false
+    },
+
     // Shown as buttons on the project page, next to the GitHub repository.
     website: String,
 

@@ -17,6 +17,9 @@ export const site = {
     // Used in search engine data (schema.org). Country as a two-letter code.
     location: { locality: 'Žďárky', country: 'CZ' },
 
+    // Time zone for the local time shown on the home page.
+    timeZone: 'Europe/Prague',
+
     // Shown only after a visitor clicks "reveal", so they are not readable as plain text in the page.
     contact: {
         email: 'nikolasmalik@post.cz',

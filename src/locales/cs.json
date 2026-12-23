@@ -1,7 +1,7 @@
 {
-	"title": "Osobní web a portfolio webového vývojáře",
+	"title": "Nezávislý webový vývojář z Česka",
 	"meta": {
-		"description": "Nikolas Malík, webový vývojář samouk z Česka. Portfolio webů a webových aplikací postavených na Node.js, Express, MongoDB a moderním frontendu.",
+		"description": "Nikolas Malík, nezávislý webový vývojář samouk z Česka. Stavím webové aplikace, weby a e-shopy na Node.js, Expressu a MongoDB a provozuji je na linuxových serverech.",
 		"jobTitle": "Webový vývojář"
 	},
 	"personal": {
@@ -10,65 +10,170 @@
 		"gender": "Pohlaví: Muž"
 	},
 	"nav": {
+		"work": "Práce",
 		"about": "O mně",
 		"skills": "Dovednosti",
 		"projects": "Projekty",
 		"services": "Služby",
-		"contact": "Kontakt"
+		"contact": "Kontakt",
+		"menu": "Menu",
+		"close": "Zavřít menu",
+		"theme": "Přepnout světlý a tmavý režim",
+		"language": "Jazyk",
+		"home": "Úvodní stránka",
+		"top": "Zpět nahoru"
+	},
+	"hero": {
+		"role": "Nezávislý webový vývojář",
+		"roleLabel": "Profese",
+		"basedLabel": "Místo",
+		"timeLabel": "Místní čas",
+		"statusLabel": "Stav",
+		"status": "Volný pro nové projekty",
+		"intro": "Stavím webové aplikace, weby a techniku, která za nimi stojí: servery, databáze a automatizaci, která běží, i když se zrovna nikdo nedívá.",
+		"ctaWork": "Ukázky práce",
+		"ctaContact": "Napište mi",
+		"stackLabel": "Obvyklý stack",
+		"stack": [
+			"Node.js",
+			"Express",
+			"MongoDB",
+			"Linux"
+		],
+		"elsewhere": "Jinde na webu"
 	},
 	"main": {
 		"about": {
 			"title": "O mně",
-			"text": "Ahoj, jmenuji se Nikolas Malík a vytvářím webové aplikace a webové stránky jako koníček. Dělám to už několik let a vždy hledám nové výzvy a příležitosti k učení a růstu jako vývojář. Jsem nadšený pro webový vývoj a vždy hledám nové způsoby, jak zlepšit své dovednosti a znalosti v této oblasti. Mám také zájem o jiné oblasti technologie a vždy hledám nové způsoby, jak rozšířit své znalosti a dovednosti v těchto oblastech. Jsem samouk vývojář a všechno, co vím, jsem se naučil prostřednictvím online zdrojů, tutoriálů a praxe. Vždy hledám nové příležitosti k učení a růstu jako vývojář a jsem nadšený, kam mě moje cesta v budoucnu zavede.",
-			"text2": "Kromě toho, rád trávím čas v přírodě, se psem. Mám rád pohyb, v určité míře. Také se rád učím nové věci a zkouším nové věci, i když ne vždy se mi do toho chce.",
-			"resume": "Životopis.pdf"
+			"meta": "Samouk od začátku",
+			"lead": "Jsem vývojář samouk, který rád staví věci a zjišťuje, jak fungují uvnitř.",
+			"text": "Weby a webové aplikace dělám už několik let. Začalo to jako koníček a koníčkem to pořád je, jen dnes s opravdovými uživateli. Všechno, co umím, jsem se naučil sám: z dokumentace, z tutoriálů a hlavně tím, že jsem stavěl vlastní projekty a opravoval, co se cestou rozbilo.",
+			"text2": "Zajímá mě i technika mimo samotný kód. Servery, hardware a nástroje, které to všechno drží pohromadě. Baví mě učit se nové věci, zkoušet je a zůstat u problému, dokud mu konečně neporozumím.",
+			"text3": "Mimo obrazovku rád trávím čas v přírodě se psem. Mám rád pohyb, v rozumné míře, a zkouším nové věci i ve dnech, kdy se mi do nich zrovna nechce.",
+			"facts": [
+				{
+					"label": "Vzdělání",
+					"value": "Samouk, na vlastních projektech"
+				},
+				{
+					"label": "Místo",
+					"value": "Žďárky u Náchoda"
+				},
+				{
+					"label": "Mimo kód",
+					"value": "Servery, hardware, stavba PC"
+				},
+				{
+					"label": "Volný čas",
+					"value": "V přírodě, se psem"
+				}
+			],
+			"resume": "Životopis.pdf",
+			"resumeLabel": "Životopis"
 		},
 		"skills": {
 			"title": "Dovednosti",
+			"meta": "S čím pracuji",
+			"intro": "Nástroje, se kterými stavím a provozuji vlastní projekty. Žádná procenta ani hvězdičky, jen to, s čím opravdu pracuji.",
 			"skills": [
 				{
-					"name": "frontend",
-					"description": "Zkušenosti s HTML, CSS, JavaScriptem, jQuery a Sass (SCSS)"
+					"name": "Frontend",
+					"tools": [
+						"HTML",
+						"CSS",
+						"JavaScript",
+						"jQuery",
+						"Sass / SCSS"
+					],
+					"note": "Rozhraní psaná ručně, responzivní a ve světlém i tmavém režimu."
 				},
 				{
-					"name": "backend",
-					"description": "Zkušenosti s Node.js a různými backendovými frameworky, jako jsou Express.js, Python a trochu php. Také znám základy CMS systémů"
+					"name": "Backend",
+					"tools": [
+						"Node.js",
+						"Express.js",
+						"Python",
+						"základy PHP"
+					],
+					"note": "API, přihlašování, úlohy na pozadí a napojení na další služby. Také základy CMS systémů."
 				},
 				{
-					"name": "databáze",
-					"description": "Zkušenosti s různými databázemi, jako jsou MySQL, MongoDB a PostgreSQL."
+					"name": "Databáze",
+					"tools": [
+						"MySQL",
+						"MongoDB",
+						"PostgreSQL"
+					],
+					"note": "Návrh datových modelů a udržení dat v pořádku, i když projekt roste."
 				},
 				{
-					"name": "version control",
-					"description": "Zkušenosti s Git a GitHubem pro správu verzí a spolupráci na projektech."
+					"name": "Správa verzí",
+					"tools": [
+						"Git",
+						"GitHub"
+					],
+					"note": "Větve, pull requesty a historie, která dává smysl."
 				},
 				{
 					"name": "AI agenti",
-					"description": "Zkušenosti s využíváním AI agentů v každodenní práci a psaním kódu s jejich pomocí, od plánování a vývoje funkcí až po kontrolu změn."
+					"tools": [
+						"Plánování",
+						"Vývoj",
+						"Kontrola kódu"
+					],
+					"note": "Každodenní práce s AI agenty, od plánování funkcí přes jejich vývoj až po kontrolu změn."
 				},
 				{
-					"name": "deployment",
-					"description": "Zkušenosti s linuxem, správou Ubuntu serveru a různými poskytovateli hostingů, jako např. DigitalOcean nebo Hostinger."
+					"name": "Deployment",
+					"tools": [
+						"Linux",
+						"Ubuntu Server",
+						"DigitalOcean",
+						"Hostinger"
+					],
+					"note": "Nastavení a správa serverů, spuštění projektů do provozu a jejich udržení v chodu."
 				},
 				{
-					"name": "počítačový hardware",
-					"description": "Zkušenosti s počítačovým hardwarem, včetně sestavování počítačů, stejně jako práce s různými operačními systémy, jako jsou Windows, Linux."
+					"name": "Hardware",
+					"tools": [
+						"Stavba PC",
+						"Komponenty",
+						"Windows",
+						"Linux"
+					],
+					"note": "Sestavování počítačů a práce s operačními systémy, které na nich běží."
 				}
 			]
 		},
 		"projects": {
-			"title": "Projekty",
-			"empty": "Nenalezeny žádné projekty."
+			"title": "Vybraná práce",
+			"meta": "Postavil a provozuji",
+			"intro": "Software, který jsem navrhl, postavil a dál provozuji, od serveru a databáze až po rozhraní, které lidé opravdu používají.",
+			"empty": "Zatím tu nejsou žádné projekty.",
+			"open": "Více o projektu",
+			"openProject": "Více o projektu %s",
+			"stack": "Technologie",
+			"links": "Odkazy",
+			"features": "Hlavní funkce",
+			"live": "Živý web",
+			"source": "Zdrojový kód",
+			"featured": "Hlavní projekt",
+			"more": "Další snímky"
 		},
 		"services": {
 			"title": "Služby",
-			"text": "Kromě vlastních projektů pracuji i pro ostatní. Pokud potřebujete pomoct s něčím z následujícího, ozvěte se.",
+			"meta": "Spolupráce",
+			"lead": "Kromě vlastních projektů pracuji i pro ostatní.",
+			"text": "Mluvíte přímo s člověkem, který váš projekt staví a stará se o něj. Žádní prostředníci, žádné předávání dál a jasné odpovědi bez zbytečného žargonu.",
 			"cta": "Mám zájem",
+			"forLabel": "Pro koho",
+			"includesLabel": "Co zahrnuje",
 			"items": [
 				{
 					"icon": "team",
 					"name": "Spolupráce v IT",
-					"description": "Potřebujete posilu do týmu, pomoct se serverem nebo někoho, kdo vám dá do pořádku IT? Můžu se zapojit do vašeho projektu nebo pro vás vyřešit konkrétní úkol, krátkodobě i dlouhodobě.",
+					"for": "Týmy a firmy, které potřebují posilu.",
+					"description": "Vývojář navíc do vašeho projektu, někdo, kdo nastaví a pohlídá server, nebo pomoc s běžným IT. Na jeden úkol i na dlouhodobou spolupráci, jak vám to vyhovuje.",
 					"points": [
 						"Vývoj webových aplikací",
 						"Nastavení a správa serverů (Linux, Ubuntu)",
@@ -78,7 +183,8 @@
 				{
 					"icon": "globe",
 					"name": "Weby pro firmy",
-					"description": "Rychlý a moderní web, který představí vaši firmu, dobře funguje na mobilu a dá se snadno najít na Googlu.",
+					"for": "Místní firmy, řemeslníci a studia.",
+					"description": "Web, který jasně řekne, co děláte, rychle se načte, dobře funguje na mobilu a dá se najít na Googlu. Navržený pro vaši firmu a snadno se udržuje aktuální.",
 					"points": [
 						"Design na míru, ve světlém i tmavém režimu",
 						"Optimalizace pro mobily a vyhledávače",
@@ -88,6 +194,7 @@
 				{
 					"icon": "cart",
 					"name": "E-shopy",
+					"for": "Obchody, které prodávají online, nebo s tím začínají.",
 					"description": "Internetový obchod, ve kterém si sami spravujete produkty i objednávky, s platbami a dopravou, které vaši zákazníci znají.",
 					"points": [
 						"Správa produktů a objednávek",
@@ -99,9 +206,13 @@
 		},
 		"contact": {
 			"title": "Kontakt",
-			"text": "Pokud máte zájem o spolupráci nebo jen chcete říct ahoj, neváhejte mi napsat zprávu nebo mě kontaktovat prostřednictvím e-mailu či telefonu.",
-			"email": "Email: ",
-			"phone": "Mobil: ",
+			"meta": "Ozvěte se",
+			"headline": "Máte v hlavě projekt, nebo problém, který je potřeba vyřešit?",
+			"text": "Ať už chcete spolupracovat, nebo jen pozdravit, napište mi. Zpráva přijde přímo mně a odpovím vám osobně.",
+			"email": "E-mail",
+			"phone": "Telefon",
+			"revealEmail": "Zobrazit e-mail",
+			"revealPhone": "Zobrazit číslo",
 			"form": {
 				"title": "Napište mi",
 				"email": "Váš e-mail",
@@ -113,31 +224,49 @@
 				"send": "Odeslat zprávu",
 				"sending": "Odesílám…",
 				"sent": "Děkuji, zpráva byla odeslána. Brzy se vám ozvu.",
+				"sentTitle": "Zpráva odeslána",
+				"another": "Napsat další zprávu",
 				"invalid": "Vyplňte prosím platný e-mail, předmět a zprávu.",
 				"limit": "Příliš mnoho zpráv v krátké době. Zkuste to prosím později.",
 				"error": "Zprávu se nepodařilo odeslat. Zkuste to prosím znovu, nebo mi napište e-mail přímo.",
-				"direct": "Nebo mě kontaktujte přímo"
+				"direct": "Nebo mě kontaktujte přímo",
+				"required": "Povinné",
+				"errors": {
+					"emailMissing": "Vyplňte prosím e-mail, abych vám mohl odpovědět.",
+					"emailInvalid": "Tohle nevypadá jako e-mailová adresa.",
+					"subjectMissing": "Doplňte prosím krátký předmět.",
+					"messageMissing": "Napište prosím zprávu.",
+					"tooLong": "Text je příliš dlouhý."
+				}
 			}
-		},
-		"footer": {
-			"rights": "main.footer.rights"
 		}
 	},
 	"projects": {
 		"technologies": "Technologie použité v tomto projektu",
 		"gallery": "Galerie",
 		"download": "Stáhnout",
-		"website": "Web"
+		"website": "Web",
+		"overview": "O projektu",
+		"stack": "Technologie",
+		"links": "Odkazy",
+		"next": "Další projekt",
+		"all": "Všechny projekty"
 	},
 	"footer": {
-		"rights": "Všechna práva vyhrazena."
+		"rights": "Všechna práva vyhrazena.",
+		"tagline": "Nezávislý webový vývojář z Česka.",
+		"colophon": "Sázeno písmy Schibsted Grotesk a IBM Plex Mono. Postaveno na Node.js, Expressu a EJS.",
+		"sections": "Na tomto webu",
+		"elsewhere": "Jinde na webu"
 	},
 	"helpers": {
 		"reveal": "odhalit",
 		"copied": "Zkopírováno do schránky",
 		"copyManual": "Zkopírujte pomocí Ctrl+C",
 		"copyTitle": "Kliknutím zkopírujete",
-		"loading": "Načítám data"
+		"loading": "Načítám data",
+		"opensNewTab": "otevře se v nové kartě",
+		"close": "Zavřít"
 	},
 	"notFound": {
 		"title": "Stránka nenalezena",

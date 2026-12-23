@@ -74,7 +74,9 @@ i18n.configure({
     defaultLocale: site.defaultLanguage,
     directory: path.join(__dirname, 'locales'),
     cookie: 'lang',
-    objectNotation: true
+    objectNotation: true,
+    // Never write missing keys back into the locale files on the live server.
+    updateFiles: false
 });
 
 app.use(i18n.init);

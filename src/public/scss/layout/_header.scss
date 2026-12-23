@@ -6,27 +6,42 @@
   z-index: 50;
   height: var(--header-height);
   border-bottom: 1px solid transparent;
-  transition: background-color var(--duration) ease, border-color var(--duration) ease, backdrop-filter var(--duration) ease;
+  transition:
+    background-color var(--duration) ease,
+    border-color var(--duration) ease,
+    transform 0.4s var(--ease-out);
 
   &.is-scrolled,
   &.menu-open {
     background: var(--header-bg);
     border-bottom-color: var(--border);
-    backdrop-filter: saturate(180%) blur(14px);
-    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  // A blurred background would make the full-screen menu position itself inside the header.
+  &.menu-open {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  // Slides away while scrolling down and comes back on the way up.
+  &.is-hidden:not(.menu-open):not(:focus-within) {
+    transform: translateY(-100%);
   }
 
   &__inner {
     height: 100%;
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: var(--space-6);
   }
 
   &__actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
     margin-left: auto;
   }
 }
@@ -35,104 +50,182 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
 
   &__mark {
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
-    border: 2px solid currentColor;
-    border-radius: 50%;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    transition: color var(--duration) ease;
+    width: 30px;
+    height: 30px;
+    background: var(--ink);
+    color: var(--ink-contrast);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    transition: background-color var(--duration) ease;
   }
 
   &:hover &__mark {
-    color: var(--accent);
-  }
-
-  @include bp.down(sm) {
-    &__name {
-      display: none;
-    }
+    background: var(--accent);
   }
 }
 
 .site-nav {
-  display: flex;
-  gap: 4px;
   margin-left: auto;
+
+  &__list {
+    display: flex;
+    gap: 2px;
+  }
 
   a {
     position: relative;
-    padding: 8px 12px;
-    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 8px 10px;
     color: var(--text-muted);
     font-size: 0.94rem;
     font-weight: 500;
-    transition: color var(--duration) ease, background-color var(--duration) ease;
+    transition: color var(--duration) ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 2px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease-out);
+    }
 
     &:hover {
       color: var(--text);
-      background: var(--surface-hover);
+
+      &::after {
+        transform: scaleX(1);
+      }
     }
 
     &.is-active {
       color: var(--text);
 
+      .site-nav__index {
+        color: var(--accent-text);
+      }
+
       &::after {
-        opacity: 1;
+        transform: scaleX(1);
+        background: var(--accent);
       }
     }
+  }
 
-    &::after {
-      content: '';
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 3px;
-      height: 2px;
-      border-radius: 2px;
-      background: var(--accent);
-      opacity: 0;
-      transition: opacity var(--duration) ease;
-    }
+  &__index {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-subtle);
+    transition: color var(--duration) ease;
+  }
+
+  &__extra {
+    display: none;
   }
 
   + .site-header__actions {
-    margin-left: 8px;
+    margin-left: var(--space-3);
   }
 
+  // Phones and tablets: a full-screen index of the page in large type.
   @include bp.down(md) {
-    position: absolute;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: 12px 16px 20px;
-    background: var(--bg-elevated);
-    border-bottom: 1px solid var(--border);
-    opacity: 0;
+    justify-content: space-between;
+    padding: var(--space-6) var(--gutter) var(--space-7);
+    background: var(--bg);
+    overflow-y: auto;
     visibility: hidden;
-    transition: opacity var(--duration) ease, visibility var(--duration);
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s;
+
+    .admin-bar ~ .site-header & {
+      top: calc(var(--header-height) + var(--admin-bar-height));
+    }
+
+    &__list {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    li {
+      border-bottom: 1px solid var(--border);
+    }
 
     a {
-      padding: 12px;
-      font-size: 1rem;
+      display: flex;
+      gap: var(--space-4);
+      padding: 14px 0;
+      font-size: clamp(2rem, 9vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      color: var(--text);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out), color var(--duration) ease;
 
       &::after {
         display: none;
       }
     }
 
+    &__index {
+      font-size: var(--text-xs);
+      min-width: 2ch;
+    }
+
+    &__extra {
+      display: flex;
+      gap: var(--space-5);
+      margin-top: var(--space-7);
+
+      a {
+        font-size: var(--text-base);
+        font-weight: 500;
+        letter-spacing: 0;
+        padding: 0;
+        color: var(--text-muted);
+        align-items: center;
+      }
+
+      .icon {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
     .menu-open & {
-      opacity: 1;
       visibility: visible;
+      opacity: 1;
+
+      a {
+        opacity: 1;
+        transform: none;
+      }
+
+      @for $i from 1 through 6 {
+        li:nth-child(#{$i}) a {
+          transition-delay: #{$i * 40}ms;
+        }
+      }
     }
 
     + .site-header__actions {
@@ -144,9 +237,9 @@
 .icon-button {
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius);
   color: var(--text-muted);
   transition: color var(--duration) ease, background-color var(--duration) ease;
 
@@ -154,21 +247,54 @@
     color: var(--text);
     background: var(--surface-hover);
   }
+
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
 }
 
 .menu-toggle {
   display: none;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 4px 0 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 
-  &__close {
-    display: none;
+  &__bars {
+    display: grid;
+    gap: 5px;
+    width: 18px;
+
+    span {
+      display: block;
+      height: 1.5px;
+      background: currentColor;
+      transition: transform 0.35s var(--ease-out);
+    }
   }
 
-  .menu-open & {
-    .menu-toggle__open { display: none; }
-    .menu-toggle__close { display: block; }
+  .menu-open & &__bars {
+    span:first-child { transform: translateY(3.25px) rotate(45deg); }
+    span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
   }
 
   @include bp.down(md) {
-    display: inline-grid;
+    display: inline-flex;
+  }
+}
+
+// While the mobile menu is open the page behind it doesn't scroll.
+.menu-locked {
+  overflow: hidden;
+}
+
+@include bp.down(sm) {
+  .brand__name {
+    display: none;
   }
 }
