@@ -1,30 +1,80 @@
 @use '../abstracts/breakpoints' as bp;
 
 .section {
-  padding: 96px 0 0;
+  padding-top: var(--space-10);
+
+  @include bp.down(md) {
+    padding-top: var(--space-9);
+  }
 
   &--tight {
-    padding-top: 64px;
+    padding-top: var(--space-8);
   }
+}
 
-  @include bp.down(sm) {
-    padding-top: 72px;
-  }
-
-  &__header {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    margin-bottom: 32px;
-  }
+// Running head: a full rule, then number, title and a short note on one line.
+// Every home page section starts with one, like the sections of a printed document.
+.section-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-5);
+  align-items: baseline;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+  margin-bottom: var(--space-7);
 
   &__index {
+    grid-column: span 2;
     font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--accent);
+    font-size: var(--text-sm);
+    color: var(--accent-text);
   }
 
   &__title {
-    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    grid-column: span 7;
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.035em;
   }
+
+  &__meta {
+    grid-column: span 3;
+    justify-self: end;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+  }
+
+  @include bp.down(md) {
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-6);
+
+    &__index { grid-column: 1; }
+    &__title { grid-column: 1 / -1; grid-row: 2; }
+    &__meta { grid-column: 2; }
+  }
+}
+
+// Intro paragraph under a running head, aligned with the title column.
+.section-intro {
+  max-width: 46ch;
+  margin: calc(var(--space-7) * -0.5) 0 var(--space-8) calc((100% - 11 * var(--space-5)) / 12 * 2 + var(--space-5) * 2);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+
+  @include bp.down(md) {
+    margin: 0 0 var(--space-7);
+  }
+}
+
+.empty-note {
+  padding: var(--space-7) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-subtle);
 }

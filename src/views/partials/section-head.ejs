@@ -1,0 +1,6 @@
+<%# Running head above each home page section: number, title and a short note. %>
+<header class="section-head" data-animate>
+  <span class="section-head__index"><%= index %></span>
+  <h2 class="section-head__title" id="<%= id %>-title"><%= title %></h2>
+  <% if (locals.meta) { %><span class="section-head__meta"><%= meta %></span><% } %>
+</header>

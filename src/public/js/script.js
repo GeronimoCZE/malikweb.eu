@@ -37,36 +37,78 @@ function initHeader() {
     const header = document.querySelector('.site-header');
     const nav = document.getElementById('site-nav');
     const menuToggle = document.getElementById('menu-toggle');
+    if (!header) return;
 
-    const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+    // Background once the page scrolls; hidden while scrolling down, back on the way up.
+    let lastY = window.scrollY;
+    const onScroll = () => {
+        const y = window.scrollY;
+        header.classList.toggle('is-scrolled', y > 8);
+        if (Math.abs(y - lastY) > 6) {
+            header.classList.toggle('is-hidden', y > lastY && y > 320);
+            lastY = y;
+        }
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
+    const menuText = menuToggle?.querySelector('.menu-toggle__text');
     const setMenu = open => {
-        header?.classList.toggle('menu-open', open);
+        header.classList.toggle('menu-open', open);
+        document.documentElement.classList.toggle('menu-locked', open);
         menuToggle?.setAttribute('aria-expanded', String(open));
+        if (menuText) menuText.textContent = open ? menuToggle.dataset.labelClose : menuToggle.dataset.labelOpen;
     };
 
     menuToggle?.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
     nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+            setMenu(false);
+            menuToggle?.focus();
+        }
+    });
+    window.matchMedia('(min-width: 900px)').addEventListener('change', event => {
+        if (event.matches) setMenu(false);
+    });
 
-    // Highlight the nav link of the section currently in view.
-    if (nav) {
-        const links = new Map([...nav.querySelectorAll('a')].map(a => [a.hash.slice(1), a]));
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    links.forEach(link => link.classList.remove('is-active'));
-                    links.get(entry.target.id)?.classList.add('is-active');
-                }
-            });
-        }, { rootMargin: '-45% 0px -50% 0px' });
+    // Highlight the nav link of the section currently in view (home page only).
+    const links = new Map([...(nav?.querySelectorAll('a[data-section]') || [])].map(a => [a.dataset.section, a]));
+    const sections = [...links.keys()].map(id => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return;
 
-        links.forEach((_, id) => {
-            const section = document.getElementById(id);
-            if (section) observer.observe(section);
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                links.forEach(link => {
+                    link.classList.remove('is-active');
+                    link.removeAttribute('aria-current');
+                });
+                const active = links.get(entry.target.id);
+                active?.classList.add('is-active');
+                active?.setAttribute('aria-current', 'true');
+            }
         });
-    }
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(section => observer.observe(section));
+}
+
+/* ---------- Local time ---------- */
+
+// Keeps the "Local time" in the hero ticking, in Czech time whatever the visitor's zone.
+function initClock() {
+    const clock = document.querySelector('[data-clock]');
+    if (!clock) return;
+
+    const format = new Intl.DateTimeFormat('en-GB', { timeZone: clock.dataset.clock, hour: '2-digit', minute: '2-digit' });
+    const update = () => {
+        const now = new Date();
+        clock.textContent = format.format(now);
+        clock.dateTime = now.toISOString();
+    };
+    update();
+    setInterval(update, 15000);
 }
 
 /* ---------- Scroll animations ---------- */
@@ -152,37 +194,102 @@ function selectText(element) {
 
 /* ---------- Contact form ---------- */
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function initContactForm() {
     const form = document.getElementById('contact-form');
     if (!form) return;
 
-    const status = document.getElementById('contact-status');
-    const subject = document.getElementById('contact-subject');
-    const button = form.querySelector('[type="submit"]');
     const texts = JSON.parse(form.dataset.messages);
+    const status = document.getElementById('contact-status');
+    const button = form.querySelector('[type="submit"]');
+    const buttonLabel = form.querySelector('.contact-form__label');
+    const done = document.getElementById('contact-done');
+    const { email, subject, message } = form.elements;
+    const counter = document.getElementById('contact-count');
 
     const setStatus = (text, type = '') => {
         status.textContent = text;
         status.className = `form-status${type ? ` is-${type}` : ''}`;
     };
 
-    // "Ask about this" on a service card fills in the subject.
-    document.querySelectorAll('[data-subject]').forEach(link => {
-        link.addEventListener('click', () => {
-            subject.value = link.dataset.subject;
-            subject.classList.remove('is-prefilled');
-            void subject.offsetWidth; // restart the highlight animation
-            subject.classList.add('is-prefilled');
-            setTimeout(() => form.elements.email.focus({ preventScroll: true }), 600);
+    // Checks one field and shows the reason under it. Returns true when it's fine.
+    const check = field => {
+        const value = field.value.trim();
+        let error = '';
+        if (field === email) {
+            if (!value) error = texts.emailMissing;
+            else if (!EMAIL_PATTERN.test(value)) error = texts.emailInvalid;
+        } else if (!value) {
+            error = field === subject ? texts.subjectMissing : texts.messageMissing;
+        }
+        if (!error && field.maxLength > 0 && value.length > field.maxLength) error = texts.tooLong;
+
+        const output = document.getElementById(field.getAttribute('aria-describedby'));
+        if (output) output.textContent = error;
+        field.setAttribute('aria-invalid', String(Boolean(error)));
+        return !error;
+    };
+
+    [email, subject, message].forEach(field => {
+        // Check when leaving a field, then live while fixing it, never while first typing.
+        field.addEventListener('blur', () => {
+            if (field.value.trim() || field.dataset.touched) check(field);
+            field.dataset.touched = '1';
+        });
+        field.addEventListener('input', () => {
+            if (field.getAttribute('aria-invalid') === 'true') check(field);
         });
     });
 
+    const updateCount = () => {
+        const length = message.value.length;
+        counter.textContent = `${length} / ${message.maxLength}`;
+        counter.classList.toggle('is-near', length > message.maxLength * 0.9);
+    };
+    message.addEventListener('input', updateCount);
+    updateCount();
+
+    // "Ask about this" on a service fills in the subject.
+    document.querySelectorAll('[data-subject]').forEach(link => {
+        link.addEventListener('click', () => {
+            form.classList.remove('is-sent');
+            subject.value = link.dataset.subject;
+            check(subject);
+            subject.classList.remove('is-prefilled');
+            void subject.offsetWidth; // restart the highlight animation
+            subject.classList.add('is-prefilled');
+            setTimeout(() => (email.value ? message : email).focus({ preventScroll: true }), 700);
+        });
+    });
+
+    // "Write another message" after sending.
+    document.getElementById('contact-again')?.addEventListener('click', event => {
+        event.preventDefault();
+        form.classList.remove('is-sent');
+        setStatus('');
+        email.focus();
+    });
+
+    const setLoading = loading => {
+        form.classList.toggle('is-loading', loading);
+        form.setAttribute('aria-busy', String(loading));
+        button.disabled = loading;
+        buttonLabel.textContent = loading ? texts.sending : buttonLabel.dataset.idle;
+    };
+
     form.addEventListener('submit', async event => {
         event.preventDefault();
-        if (!form.reportValidity()) return;
 
-        button.disabled = true;
-        setStatus(texts.sending);
+        const results = [email, subject, message].map(check);
+        if (results.includes(false)) {
+            setStatus('');
+            [email, subject, message][results.indexOf(false)].focus();
+            return;
+        }
+
+        setLoading(true);
+        setStatus('');
 
         try {
             const res = await fetch(form.action, {
@@ -195,14 +302,20 @@ function initContactForm() {
 
             if (code === 'sent') {
                 form.reset();
-                setStatus(texts.sent, 'success');
+                updateCount();
+                [email, subject, message].forEach(field => {
+                    field.removeAttribute('aria-invalid');
+                    delete field.dataset.touched;
+                });
+                form.classList.add('is-sent');
+                done.focus({ preventScroll: true });
             } else {
                 setStatus(texts[code], 'error');
             }
         } catch {
             setStatus(texts.error, 'error');
         } finally {
-            button.disabled = false;
+            setLoading(false);
         }
     });
 }
@@ -234,6 +347,7 @@ function initLightbox() {
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initHeader();
+    initClock();
     initAnimations();
     initReveal();
     initContactForm();

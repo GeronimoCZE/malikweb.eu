@@ -2,37 +2,44 @@
 <html lang="<%= language %>">
 <%- include('partials/head', {
   pageTitle: `${project.name} | ${site.name}`,
-  pageDescription: project.thumb_description || project.description,
+  pageDescription: project.summary || project.description,
   ogImage: project.thumb_image,
   ogType: 'article'
 }) %>
 <body>
   <%- include('partials/header') %>
 
+  <%
+  // Lets long names like my_computer_build wrap at _ . / - instead of mid-word.
+  const breakable = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])).replace(/([_./-])/g, '$1<wbr>');
+    // The download (when switched on) comes first and is the main button, then the website,
+    // the GitHub repository and any extra links.
+    const actions = [
+      project.download?.enabled && project.download.url && { title: __('projects.download'), url: project.download.url, icon: 'download' },
+      project.website && { title: __('projects.website'), url: project.website, icon: 'external' },
+      project.github?.repo && { title: 'GitHub', url: `https://github.com/${project.github.repo}`, icon: 'github' },
+      ...(project.links || []).map(link => ({ ...link, icon: 'external' }))
+    ].filter(Boolean);
+    let host = '';
+    try { host = project.website ? new URL(project.website).host.replace(/^www\./, '') : ''; } catch (e) {}
+  %>
+
   <main class="project-page">
     <div class="container">
-      <a href="/<%= language %>#projects" class="back-link" data-animate>
-        <%- include('partials/icon', { name: 'arrowLeft' }) %>
-        <%= __('main.projects.title') %>
-      </a>
+      <nav class="project-page__crumbs mono" aria-label="Breadcrumb" data-animate>
+        <a href="/<%= language %>#projects" class="arrow-link arrow-link--back">
+          <%- include('partials/icon', { name: 'arrowLeft' }) %>
+          <span><%= __('projects.all') %></span>
+        </a>
+      </nav>
 
       <header class="project-page__header">
-        <h1 class="project-page__title" data-animate><%= project.name %></h1>
-        <% if (project.thumb_description) { %>
-          <p class="project-page__lead" data-animate><%= project.thumb_description %></p>
+        <h1 class="project-page__title" data-animate><%- breakable(project.name) %></h1>
+        <% if (project.summary) { %>
+          <p class="project-page__lead" data-animate style="--delay: 80ms"><%= project.summary %></p>
         <% } %>
-        <%
-          // The download (when switched on) comes first and is the main button, then the website,
-          // the GitHub repository and any extra links.
-          const actions = [
-            project.download?.enabled && project.download.url && { title: __('projects.download'), url: project.download.url, icon: 'download' },
-            project.website && { title: __('projects.website'), url: project.website, icon: 'external' },
-            project.github?.repo && { title: 'GitHub', url: `https://github.com/${project.github.repo}`, icon: 'github' },
-            ...(project.links || []).map(link => ({ ...link, icon: 'external' }))
-          ].filter(Boolean);
-        %>
         <% if (actions.length) { %>
-          <div class="project-page__links" data-animate>
+          <div class="project-page__links" data-animate style="--delay: 140ms">
             <% actions.forEach((action, i) => { %>
               <a href="<%= action.url %>" target="_blank" rel="noopener noreferrer" class="btn <%= i === 0 ? 'btn--primary' : 'btn--ghost' %>">
                 <%= action.title %>
@@ -43,40 +50,69 @@
         <% } %>
       </header>
 
-      <figure class="project-page__cover" data-animate>
-        <img src="<%= project.thumb_image %>" alt="<%= project.name %>">
+      <figure class="project-page__cover case__media" data-animate="media">
+        <span class="case__bar"><span class="case__host"><%= host || project.name %></span></span>
+        <span class="case__frame"><img src="<%= project.thumb_image %>" alt="<%= project.name %>"></span>
       </figure>
 
       <div class="project-page__body">
-        <section class="project-page__description" data-animate>
-          <p><%= project.description %></p>
+        <section class="project-page__description prose" aria-labelledby="overview-title" data-animate>
+          <h2 class="label" id="overview-title"><%= __('projects.overview') %></h2>
+          <% project.blocks.forEach(block => { %>
+            <% if (block.type === 'list') { %>
+              <ul><% block.items.forEach(item => { %><li><%= item %></li><% }) %></ul>
+            <% } else { %>
+              <p><%= block.text %></p>
+            <% } %>
+          <% }) %>
         </section>
 
-        <% if (project.technologies?.length) { %>
-          <aside class="project-page__tech" data-animate>
-            <h2 class="card__title"><%= __('projects.technologies') %></h2>
-            <ul class="tags">
-              <% project.technologies.forEach(tech => { %>
-                <li class="tag"><%= tech %></li>
-              <% }) %>
-            </ul>
-          </aside>
-        <% } %>
+        <aside class="project-page__specs" data-animate style="--delay: 80ms">
+          <dl>
+            <% if (project.technologies?.length) { %>
+              <div>
+                <dt class="label"><%= __('projects.stack') %></dt>
+                <dd><ul class="stack-list stack-list--stacked">
+                  <% project.technologies.forEach(tech => { %><li><%= tech %></li><% }) %>
+                </ul></dd>
+              </div>
+            <% } %>
+            <% if (actions.length) { %>
+              <div>
+                <dt class="label"><%= __('projects.links') %></dt>
+                <dd class="project-page__speclinks">
+                  <% actions.forEach(action => { %>
+                    <a href="<%= action.url %>" target="_blank" rel="noopener noreferrer" class="link-out"><%= action.title %> <%- include('partials/icon', { name: 'external' }) %></a>
+                  <% }) %>
+                </dd>
+              </div>
+            <% } %>
+          </dl>
+        </aside>
       </div>
 
       <% if (project.images?.length) { %>
-        <section class="section section--tight">
-          <header class="section__header" data-animate>
-            <h2 class="section__title"><%= __('projects.gallery') %></h2>
+        <section class="project-page__gallery" aria-labelledby="gallery-title">
+          <header class="section-head" data-animate>
+            <span class="section-head__index" aria-hidden="true"></span>
+            <h2 class="section-head__title" id="gallery-title"><%= __('projects.gallery') %></h2>
           </header>
           <div class="gallery">
             <% project.images.forEach((img, i) => { %>
-              <a href="<%= img.url %>" target="_blank" rel="noopener noreferrer" class="gallery__item" data-lightbox data-animate style="--delay: <%= (i % 3) * 60 %>ms">
-                <img src="<%= img.url %>" alt="<%= img.alt || project.name %>" loading="lazy">
+              <a href="<%= img.url %>" target="_blank" rel="noopener noreferrer" class="gallery__item" data-lightbox data-animate="media" style="--delay: <%= (i % 2) * 80 %>ms">
+                <img src="<%= img.url %>" alt="<%= img.alt || project.name %>" loading="lazy" decoding="async">
               </a>
             <% }) %>
           </div>
         </section>
+      <% } %>
+
+      <% if (next) { %>
+        <a href="/<%= language %>/projects/<%= encodeURIComponent(next.name) %>" class="next-project" data-animate>
+          <span class="label"><%= __('projects.next') %></span>
+          <span class="next-project__name"><%- breakable(next.name) %></span>
+          <%- include('partials/icon', { name: 'arrowRight', className: 'next-project__arrow' }) %>
+        </a>
       <% } %>
     </div>
   </main>

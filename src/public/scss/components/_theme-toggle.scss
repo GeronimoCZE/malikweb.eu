@@ -5,20 +5,23 @@
 
   .icon {
     grid-area: 1 / 1;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.3s ease, transform 0.5s var(--ease-out);
   }
 
   &__sun {
     opacity: 0;
+    transform: rotate(-90deg);
   }
 
   [data-theme='dark'] & {
     .theme-toggle__sun {
       opacity: 1;
+      transform: none;
     }
 
     .theme-toggle__moon {
       opacity: 0;
+      transform: rotate(90deg);
     }
   }
 }

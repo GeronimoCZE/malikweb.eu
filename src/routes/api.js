@@ -134,6 +134,7 @@ async function projectFields(req, excludeId) {
         technologies: cleanTechnologies(parseJSON(req.body.technologies, [])),
         links: cleanLinks(parseJSON(req.body.links, [])),
         website: cleanUrl(req.body.website),
+        featured: req.body.featured === 'true',
         download: {
             enabled: req.body.download_enabled === 'true',
             url: cleanUrl(req.body.download_url)

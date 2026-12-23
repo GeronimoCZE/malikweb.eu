@@ -1,8 +1,42 @@
+<%
+  const footerHref = id => locals.links ? `#${id}` : `/${language}#${id}`;
+%>
 <footer class="site-footer">
-  <div class="container site-footer__inner">
-    <span>&copy; <span id="current-year"><%= new Date().getFullYear() %></span> <%= site.name %>. <%= __('footer.rights') %></span>
-    <a href="#top" class="site-footer__top" aria-label="Back to top">
-      <%- include('icon', { name: 'arrowUp' }) %>
-    </a>
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__id">
+        <p class="site-footer__name"><%= site.name %></p>
+        <p class="site-footer__tagline"><%= __('footer.tagline') %></p>
+      </div>
+
+      <nav class="site-footer__col" aria-label="<%= __('footer.sections') %>">
+        <p class="label"><%= __('footer.sections') %></p>
+        <ul>
+          <li><a href="<%= footerHref('projects') %>"><%= __('nav.work') %></a></li>
+          <li><a href="<%= footerHref('about') %>"><%= __('nav.about') %></a></li>
+          <li><a href="<%= footerHref('skills') %>"><%= __('nav.skills') %></a></li>
+          <li><a href="<%= footerHref('services') %>"><%= __('nav.services') %></a></li>
+          <li><a href="<%= footerHref('contact') %>"><%= __('nav.contact') %></a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <p class="label"><%= __('footer.elsewhere') %></p>
+        <ul>
+          <% site.social.forEach(link => { %>
+            <li><a href="<%= link.url %>" target="_blank" rel="noopener noreferrer"><%= link.label %> <%- include('icon', { name: 'external' }) %></a></li>
+          <% }) %>
+          <li><a href="<%= site.resume %>" target="_blank"><%= __('main.about.resume') %> <%- include('icon', { name: 'external' }) %></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>&copy; <span id="current-year"><%= new Date().getFullYear() %></span> <%= site.name %>. <%= __('footer.rights') %></span>
+      <span class="site-footer__colophon"><%= __('footer.colophon') %></span>
+      <a href="#top" class="site-footer__top">
+        <%= __('nav.top') %> <%- include('icon', { name: 'arrowUp' }) %>
+      </a>
+    </div>
   </div>
 </footer>

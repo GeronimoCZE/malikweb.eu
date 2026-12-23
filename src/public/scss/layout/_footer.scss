@@ -1,29 +1,112 @@
-.site-footer {
-  margin-top: 64px;
-  border-top: 1px solid var(--border);
-  color: var(--text-subtle);
-  font-size: 0.9rem;
+@use '../abstracts/breakpoints' as bp;
 
-  &__inner {
+.site-footer {
+  margin-top: var(--space-10);
+  padding: var(--space-6) 0 var(--space-5);
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-sm);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-5);
+    row-gap: var(--space-6);
+    padding-bottom: var(--space-8);
+
+    @include bp.down(md) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__id {
+    grid-column: span 6;
+
+    @include bp.down(md) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__name {
+    color: var(--text);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  &__tagline {
+    margin-top: var(--space-2);
+  }
+
+  &__col {
+    grid-column: span 3;
+
+    @include bp.down(md) {
+      grid-column: span 1;
+    }
+
+    .label {
+      margin-bottom: var(--space-3);
+    }
+
+    ul {
+      display: grid;
+      gap: 6px;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      transition: color var(--duration) ease;
+
+      &:hover {
+        color: var(--text);
+      }
+
+      .icon {
+        width: 13px;
+        height: 13px;
+      }
+    }
+  }
+
+  &__bottom {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-top: 28px;
-    padding-bottom: 28px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-subtle);
+  }
+
+  &__colophon {
+    flex: 1;
   }
 
   &__top {
-    display: inline-grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-sm);
-    transition: color var(--duration) ease, background-color var(--duration) ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    transition: color var(--duration) ease;
+
+    .icon {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.3s var(--ease-out);
+    }
 
     &:hover {
-      color: var(--accent);
-      background: var(--surface-hover);
+      color: var(--text);
+
+      .icon {
+        transform: translateY(-2px);
+      }
     }
   }
 }

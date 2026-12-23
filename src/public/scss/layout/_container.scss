@@ -1,8 +1,15 @@
 .container {
   width: 100%;
-  max-width: var(--container);
+  max-width: calc(var(--container) + var(--gutter) * 2);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--gutter);
+}
+
+// The 12-column grid most sections are laid out on.
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-5);
 }
 
 .grid {
@@ -11,10 +18,5 @@
 
   &--3 {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  }
-
-  // Unboxed items (skills, services) need more air between them instead of borders.
-  &--open {
-    gap: 48px 40px;
   }
 }

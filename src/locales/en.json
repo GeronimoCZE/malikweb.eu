@@ -1,7 +1,7 @@
 {
-	"title": "Personal website and web developer portfolio",
+	"title": "Independent web developer from Czechia",
 	"meta": {
-		"description": "Nikolas Malík, a self-taught web developer from Czechia. Portfolio of websites and web apps built with Node.js, Express, MongoDB and modern frontend tools.",
+		"description": "Nikolas Malík, a self-taught independent web developer from Czechia. I build web applications, websites and e-shops with Node.js, Express and MongoDB, and run them on Linux servers.",
 		"jobTitle": "Web developer"
 	},
 	"personal": {
@@ -10,65 +10,170 @@
 		"gender": "Gender: Male"
 	},
 	"nav": {
+		"work": "Work",
 		"about": "About",
 		"skills": "Skills",
 		"projects": "Projects",
 		"services": "Services",
-		"contact": "Contact"
+		"contact": "Contact",
+		"menu": "Menu",
+		"close": "Close menu",
+		"theme": "Switch between light and dark mode",
+		"language": "Language",
+		"home": "Home page",
+		"top": "Back to top"
+	},
+	"hero": {
+		"role": "Independent web developer",
+		"roleLabel": "Role",
+		"basedLabel": "Based in",
+		"timeLabel": "Local time",
+		"statusLabel": "Status",
+		"status": "Open to new projects",
+		"intro": "I build web applications, websites and the technical side behind them: servers, databases and automation that keeps running when nobody is watching.",
+		"ctaWork": "See selected work",
+		"ctaContact": "Get in touch",
+		"stackLabel": "Usual stack",
+		"stack": [
+			"Node.js",
+			"Express",
+			"MongoDB",
+			"Linux"
+		],
+		"elsewhere": "Elsewhere"
 	},
 	"main": {
 		"about": {
 			"title": "About",
-			"text": "Hello, my name is Nikolas Malík and I create web applications and websites as a hobby. I have been doing this for a few years now and I am always looking for new challenges and opportunities to learn and grow as a developer. I am passionate about web development and I am always looking for new ways to improve my skills and knowledge in this field. I am also interested in other areas of technology and I am always looking for new ways to expand my knowledge and skills in these areas as well. I am a self-taught developer and I have learned everything I know through online resources, tutorials, and practice. I am always looking for new opportunities to learn and grow as a developer and I am excited to see where my journey takes me in the future.",
-			"text2": "Besides that, I like spending time in nature with my dog. I enjoy physical activity, to some extent. I also like learning new things and trying new things, even if I don't always feel like it.",
-			"resume": "Resume.pdf"
+			"meta": "Self-taught, since day one",
+			"lead": "I’m a self-taught developer who likes building things, and finding out how they work underneath.",
+			"text": "I’ve been making websites and web applications for several years now. It started as a hobby and it still is one, just with real users these days. Everything I know I learned on my own: from documentation, tutorials and mostly from building projects and fixing whatever broke along the way.",
+			"text2": "I’m interested in technology beyond the code itself too. Servers, hardware and the tools that hold it all together. I enjoy learning something new, trying things out and staying with a problem until it finally makes sense.",
+			"text3": "Away from the screen I like spending time in nature with my dog. I enjoy moving around, within reason, and I try new things even on the days I don’t quite feel like it.",
+			"facts": [
+				{
+					"label": "Learned",
+					"value": "Self-taught, by building real projects"
+				},
+				{
+					"label": "Based in",
+					"value": "Žďárky near Náchod, Czechia"
+				},
+				{
+					"label": "Beyond code",
+					"value": "Servers, hardware, PC building"
+				},
+				{
+					"label": "Off screen",
+					"value": "Outdoors, with my dog"
+				}
+			],
+			"resume": "Resume.pdf",
+			"resumeLabel": "Resume"
 		},
 		"skills": {
 			"title": "Skills",
+			"meta": "What I work with",
+			"intro": "The tools I use to build and run my own projects. No percentages or star ratings, just what I actually work with.",
 			"skills": [
 				{
-					"name": "frontend",
-					"description": "Experience with HTML, CSS, JavaScript, jQuery or Sass (SCSS)."
+					"name": "Frontend",
+					"tools": [
+						"HTML",
+						"CSS",
+						"JavaScript",
+						"jQuery",
+						"Sass / SCSS"
+					],
+					"note": "Interfaces written by hand, responsive and in light and dark mode."
 				},
 				{
-					"name": "backend",
-					"description": "Experience with Node.js and various backend frameworks, such as Express.js, Python and little bit of php. Also I know some basics of CMS systems."
+					"name": "Backend",
+					"tools": [
+						"Node.js",
+						"Express.js",
+						"Python",
+						"PHP basics"
+					],
+					"note": "APIs, sign-in, background jobs and integrations with other services. Some basics of CMS systems too."
 				},
 				{
-					"name": "databases",
-					"description": "Experience with various databases, such as MySQL, MongoDB, and PostgreSQL."
+					"name": "Databases",
+					"tools": [
+						"MySQL",
+						"MongoDB",
+						"PostgreSQL"
+					],
+					"note": "Designing data models and keeping data in shape as a project grows."
 				},
 				{
-					"name": "version control",
-					"description": "Experience with Git and GitHub for version control and collaboration on projects."
+					"name": "Version control",
+					"tools": [
+						"Git",
+						"GitHub"
+					],
+					"note": "Branches, pull requests and a history that explains itself."
 				},
 				{
 					"name": "AI agents",
-					"description": "Experience with using AI agents in everyday work and writing code with them, from planning and building features to reviewing changes."
+					"tools": [
+						"Planning",
+						"Development",
+						"Code review"
+					],
+					"note": "Working with AI agents every day, from planning features to building them and reviewing the changes."
 				},
 				{
-					"name": "deployment",
-					"description": "Experience with linux, maintanance of Ubuntu server and various hosting providers such as DigitalOcean or Hostinger."
+					"name": "Deployment",
+					"tools": [
+						"Linux",
+						"Ubuntu Server",
+						"DigitalOcean",
+						"Hostinger"
+					],
+					"note": "Setting up and maintaining servers, and getting projects live and keeping them there."
 				},
 				{
-					"name": "computer hardware",
-					"description": "Experience with computer hardware, including building computers, as well as working with various operating systems, such as Windows, Linux."
+					"name": "Hardware",
+					"tools": [
+						"PC building",
+						"Components",
+						"Windows",
+						"Linux"
+					],
+					"note": "Building computers and working with the operating systems that run on them."
 				}
 			]
 		},
 		"projects": {
-			"title": "Projects",
-			"empty": "No projects found."
+			"title": "Selected work",
+			"meta": "Built and run by me",
+			"intro": "Software I designed, built and keep running, from the server and the database to the interface people actually use.",
+			"empty": "No projects to show yet.",
+			"open": "Read more",
+			"openProject": "Read more about %s",
+			"stack": "Stack",
+			"links": "Links",
+			"features": "Highlights",
+			"live": "Live site",
+			"source": "Source code",
+			"featured": "Featured",
+			"more": "More screenshots"
 		},
 		"services": {
 			"title": "Services",
-			"text": "Besides my own projects, I take on work for others. If you need help with any of the following, let’s talk.",
+			"meta": "Work with me",
+			"lead": "Besides my own projects, I take on work for others.",
+			"text": "You talk directly to the person who builds and looks after your project. No account managers, no hand-offs, and clear answers in plain language.",
 			"cta": "Ask about this",
+			"forLabel": "Good for",
+			"includesLabel": "Includes",
 			"items": [
 				{
 					"icon": "team",
 					"name": "IT collaboration",
-					"description": "Need an extra pair of hands on a project, help with a server, or someone to sort out your IT? I can join your team or take care of a task for you, short or long term.",
+					"for": "Teams and companies that need another pair of hands.",
+					"description": "An extra developer on your project, someone to set up and look after a server, or help with everyday IT. For a single task or for longer cooperation, whatever fits.",
 					"points": [
 						"Web app development",
 						"Server setup and maintenance (Linux, Ubuntu)",
@@ -78,7 +183,8 @@
 				{
 					"icon": "globe",
 					"name": "Websites for businesses",
-					"description": "A fast, modern website that presents your business, works well on phones and is easy to find on Google.",
+					"for": "Local businesses, tradespeople and studios.",
+					"description": "A website that explains what you do, loads fast, works well on phones and can be found on Google. Designed for your business and easy to keep up to date.",
 					"points": [
 						"Custom design, in light and dark mode",
 						"Mobile friendly and ready for search engines",
@@ -88,7 +194,8 @@
 				{
 					"icon": "cart",
 					"name": "E-shops",
-					"description": "An online store where you manage products and orders yourself, with the payment and delivery options your customers know.",
+					"for": "Shops that sell online, or are about to start.",
+					"description": "An online store where you manage products and orders yourself, with the payment and delivery options your customers already know.",
 					"points": [
 						"Product and order management",
 						"Payment gateway and shipping options",
@@ -99,9 +206,13 @@
 		},
 		"contact": {
 			"title": "Contact",
-			"text": "If you are interested in collaborating or just want to say hi, feel free to send me a message or contact me via email or phone.",
-			"email": "Email: ",
-			"phone": "Mobile: ",
+			"meta": "Say hello",
+			"headline": "Have a project in mind, or a problem to solve?",
+			"text": "Whether you want to work together or just say hi, send me a message. It comes straight to me, and I reply myself.",
+			"email": "Email",
+			"phone": "Phone",
+			"revealEmail": "Show email",
+			"revealPhone": "Show number",
 			"form": {
 				"title": "Send me a message",
 				"email": "Your email",
@@ -113,10 +224,20 @@
 				"send": "Send message",
 				"sending": "Sending…",
 				"sent": "Thank you, your message was sent. I will get back to you soon.",
+				"sentTitle": "Message sent",
+				"another": "Write another message",
 				"invalid": "Please fill in a valid email, a subject and a message.",
 				"limit": "Too many messages in a short time. Please try again later.",
 				"error": "The message could not be sent. Please try again, or email me directly.",
-				"direct": "Or reach me directly"
+				"direct": "Or reach me directly",
+				"required": "Required",
+				"errors": {
+					"emailMissing": "Please enter your email, so I can reply.",
+					"emailInvalid": "This doesn’t look like an email address.",
+					"subjectMissing": "Please add a short subject.",
+					"messageMissing": "Please write a message.",
+					"tooLong": "This is too long."
+				}
 			}
 		}
 	},
@@ -124,17 +245,28 @@
 		"technologies": "Technologies used in this project",
 		"gallery": "Gallery",
 		"download": "Download",
-		"website": "Website"
+		"website": "Website",
+		"overview": "Overview",
+		"stack": "Stack",
+		"links": "Links",
+		"next": "Next project",
+		"all": "All projects"
 	},
 	"footer": {
-		"rights": "All rights reserved."
+		"rights": "All rights reserved.",
+		"tagline": "Independent web developer from Czechia.",
+		"colophon": "Set in Schibsted Grotesk and IBM Plex Mono. Built with Node.js, Express and EJS.",
+		"sections": "On this site",
+		"elsewhere": "Elsewhere"
 	},
 	"helpers": {
 		"reveal": "reveal",
 		"copied": "Copied to clipboard",
 		"copyManual": "Press Ctrl+C to copy",
 		"copyTitle": "Click to copy",
-		"loading": "Loading the data"
+		"loading": "Loading the data",
+		"opensNewTab": "opens in a new tab",
+		"close": "Close"
 	},
 	"notFound": {
 		"title": "Page not found",

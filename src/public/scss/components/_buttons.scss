@@ -1,39 +1,117 @@
+// Buttons. One filled (ink) button per view for the main action, outlined for the rest.
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 11px 20px;
-  border-radius: var(--radius-sm);
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: var(--radius);
   border: 1px solid transparent;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   font-weight: 600;
   line-height: 1.2;
+  letter-spacing: -0.005em;
   white-space: nowrap;
-  transition: background-color var(--duration) ease, border-color var(--duration) ease, color var(--duration) ease;
+  transition:
+    background-color var(--duration) ease,
+    border-color var(--duration) ease,
+    color var(--duration) ease;
 
   .icon {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  &:hover:not(:disabled) .icon {
+    transform: translateX(3px);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    cursor: progress;
   }
 
   &--primary {
-    background: var(--accent);
-    color: var(--accent-contrast);
+    background: var(--ink);
+    color: var(--ink-contrast);
 
-    &:hover {
-      background: var(--accent-hover);
+    &:hover:not(:disabled) {
+      background: var(--accent);
+      color: #fff;
     }
   }
 
-  // Secondary actions: a border so they still read as buttons, but no fill competing with the primary one.
   &--ghost {
     background: transparent;
-    border-color: var(--border);
+    border-color: var(--border-strong);
     color: var(--text);
 
     &:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
+      border-color: var(--text);
+    }
+  }
+}
+
+// Text link with an arrow that steps forward on hover.
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--text);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.4s var(--ease-out), color var(--duration) ease;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  &:hover {
+    background-size: 100% 1px;
+
+    .icon {
+      transform: translateX(3px);
+    }
+  }
+
+  &--back:hover .icon {
+    transform: translateX(-3px);
+  }
+}
+
+// Outbound link (opens another site): underlined, with a small arrow.
+.link-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--border-strong);
+  transition: text-decoration-color var(--duration) ease, color var(--duration) ease;
+
+  .icon {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  &:hover {
+    text-decoration-color: currentColor;
+
+    .icon {
+      transform: translate(2px, -2px);
     }
   }
 }
